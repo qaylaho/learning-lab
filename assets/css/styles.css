@@ -1,0 +1,54 @@
+.modal-content {
+    background-color: #f6f6f6;
+}
+.custom-table {
+  background-color: #f6f6f6; /* Light gray */
+}
+.modal.fade .modal-dialog {
+    transition: transform 0.5s ease-out, opacity 1s ease-out;
+}
+.start-page {
+  color: #fff;
+  padding-top: 160px;
+  position: relative;
+  z-index: 10;
+}
+.start-page .title {
+  font-size: 26px;
+  font-family: 'Open Sans', arial, sans-serif;
+  font-weight: 800;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+  margin-bottom: 45px;
+  text-transform: uppercase;
+}
+.start-page .title span {
+  display: block;
+}
+.start-page .title .middle {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  font-size: 50px;
+  color: #f06d7b;
+}
+.start-page .title .bottom {
+  font-family: 'Merriweather Sans', arial, sans-serif;
+  font-style: italic;
+  text-transform: lowercase;
+  font-weight: 500;
+}
+.start-page .btn {
+  font-size: 20px;
+  font-weight: normal;
+}
+.start-page {
+padding-top: 80px;
+}
+.start-page .title span {
+font-size: 22px;
+}
+.start-page .title .middle {
+font-size: 36px;
+}
+.start-page .title .bottom {
+font-size: 22px;
+}

@@ -1,0 +1,29 @@
+    .pool {
+      font-size: 14px;
+      margin: 0px;
+      padding: 0px;
+      background: #f8f8f8;
+      height: 40px;
+    }
+    .bucket-container {
+      margin: 6px;
+      display: flex;
+      gap: 10px; /* Optional spacing between boxes */
+    }
+    .bucket {
+      flex: 1; /* Makes both boxes equal width */
+      padding: 5px;
+      color: #9f9f9f;
+      background-color: #f0f0f0;
+      border: 1px dashed #ccc;
+      font-size: 14px;
+      text-align: center;
+    }
+    .word {
+      margin: 5px;
+      padding: 5px;
+      color: black;
+      background: #cce5ff;
+      border: 1px solid #888;
+      cursor: grab;
+    }

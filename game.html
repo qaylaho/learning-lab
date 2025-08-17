@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Learning Lab</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+	<link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/game/styles.css">
+</head>
+<style>
+    body {
+        background-image: url('assets/images/background.webp'); /* Change this to your image URL */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+    .control-band {
+        position: absolute;
+        width: 100%;
+        height: 50px;
+        background-color: rgba(245, 245, 245, 0.75); /* Semi-transparent black */
+        text-align: center;
+        color: white;
+        line-height: 27px;
+    }
+    .control-icon {
+        width:50px;
+        transition: transform 0.3s ease-in-out;
+    }
+    .control-icon:hover {
+        transform: scale(1.1); /* Enlarges the image by 20% */
+        cursor: pointer;
+    }
+    .transparent {
+        opacity:0.2 !important
+    }
+
+    #image-container {
+      width: 230px; /* Visible width */
+      height: 300px; /* Visible height */
+      background-size: 1608px 300px; /* Ensure correct scaling */
+    }
+
+</style>
+<body>
+
+    <div class="container">
+
+        <img src="assets/images/game/lab_bg.png" id="lab">
+        <img src="assets/images/game/beaker_empty.png" id="beaker">
+        <img src="assets/images/game/water.png" id="water" class="draggable">
+        <img src="assets/images/game/lemon_juice.png" id="lemonJuice" class="draggable">
+        <img src="assets/images/game/shampoo.png" id="shampoo" class="draggable">
+        <img src="assets/images/game/blue_litmus_unused.png" id="blueLitmusUnused" class="draggable litmusPaper">
+        <img src="assets/images/game/red_litmus_unused.png" id="redLitmusUnused" class="draggable litmusPaper">
+
+        <div class="control-band">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <img src="assets/images/game/goal-icon.jpg" id="goalIcon" class="p-1 control-icon">
+                    <img src="assets/images/emojis/funny.gif" id="progress-obj-1" class="p-1 control-icon transparent"/>
+                    <img src="assets/images/emojis/funny.gif" id="progress-obj-2" class="p-1 control-icon transparent"/>
+                    <img src="assets/images/emojis/funny.gif" id="progress-obj-3" class="p-1 control-icon transparent"/>
+                </div>
+                <div>
+                    <img src="assets/images/game/reset-icon.jpg" id="resetIcon" class="p-1 control-icon">
+                    <img src="assets/images/game/info-icon.jpg" id="infoIcon" class="p-1 control-icon">
+                    <img src="assets/images/game/exit-icon.png" id="exitIcon" class="p-1 control-icon">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="getReadyModal" tabindex="-1" aria-labelledby="getReadyModalTitle" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="getReadyModalTitle">Ready to Experiment ?</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center fw-normal">
+                        <img src="assets/images/rory/rory_thumbs_up.gif" class="rory"/>
+                        <p>Well Done, <i>learnerNameHere</i> !</p>
+                        <p>You have completed the theory for the <b>Acids and Bases</b> module.</P>
+                        <p>Now to practice your understanding with a little Game, are you ready ?</p>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button id="back8" type="button" class="btn btn-secondary w-25" data-bs-dismiss="modal">Go Back</button>
+                    <button id="startGameButton" type="button" class="btn btn-primary w-25" data-bs-dismiss="modal">Lets Do This!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="introModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Get Your Thinking Hats On!</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center fw-normal">
+                        <p>Welcome to your very own <b>Virtual Lab</b>.</p>
+                        <p>On the shelves are typical household items to experiment with:</p>
+                        <div class="d-flex justify-content-center">
+                            <img src="assets/images/game/water.png" width="60"/>
+                            <img src="assets/images/game/lemon_juice.png" width="40"/>
+                            <span class="px-4"><img src="assets/images/game/shampoo.png" width="20"/></span>
+                        </div>
+                        <p>There are also some Litmus paper for you to test the solutions with:</p>
+                        <div class="d-flex justify-content-center">
+                            <span class="m-1"><img src="assets/images/game/red_litmus_unused.png" width="15px"/></span>
+                            <span class="m-1"><img src="assets/images/game/blue_litmus_unused.png" width="15px"/></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button id="labGuideButton" type="button" class="btn btn-primary w-25" data-bs-dismiss="modal">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="helpModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Guide to the Lab Controls</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="text-left fw-normal">
+                        <table class="table table-borderless">
+                            <tbody>
+                            <tr>
+                                <td><img src="assets/images/game/reset-icon.jpg" class="control-icon"></td>
+                                <td>Click this to repeat your experiments.</td>
+                            </tr>
+                            <tr>
+                                <td><img src="assets/images/game/info-icon.jpg" class="control-icon"></td>
+                                <td>Click this to view this guide.</td>
+                            </tr>
+                            <tr>
+                                <td><img src="assets/images/game/goal-icon.jpg" class="control-icon"></td>
+                                <td>Click this for help with your next objective.</td>
+                            </tr>
+                            <tr>
+                                <td><img src="assets/images/game/exit-icon.jpg" class="control-icon"></td>
+                                <td>Click this to pack up and leave the Virtual Lab.</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                        <p>Your emojis will light up to indicate how many objectives you have completed.</p>
+                        <div class="text-center fw-normal">
+                            <img src="assets/images/rory/rory_point_up.gif" class="rory"/>
+                        </div>                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button id="beginButton" type="button" class="btn btn-primary w-25" data-bs-dismiss="modal">Okay</button>
+                </div>
+            </div>
+        </div>
+    </div>    
+
+    <div class="modal fade" id="objectiveModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Objective #<span id="objectiveNumber"></span></h5>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center fw-normal">
+                        <span id="objectiveImage"></span>
+                        <p class="pt-4">There is some <b><span id="objectiveItem"></span></b> on the shelf.</p>
+                        <p>Your goal is to test whether it is an <b>acid</b>, <b>base</b> or <b>neutral</b>.</p>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button id="okay1" type="button" class="btn btn-primary" data-bs-dismiss="modal">Okay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="litmusAnimationModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Litmus Testing</h5>
+                </div>
+                <div class="modal-body d-flex justify-content-center">
+                    <div id="image-container"></div>
+                </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button id="litmusAnimationModal_QuizButton" type="button" class="btn btn-primary w-25" data-bs-dismiss="modal" disabled>Quiz Me!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="quizModal" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Objective #<span id="quizNumber"></span>: Quiz</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center fw-normal">
+                        <span id="quizImage"></span>
+                        <p class="pt-4"><b><span id="beakerFillType"></span></b> has a pH level of <b><span id="phLevel"></span></b></p>
+                        <p>What did the litmus test reveal ?<p>
+                        <p>Was it an <b>acid</b>, <b>base</b> or <b>neutral</b>?</p>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button id="acidChoiceButton" type="button" class="btn btn-primary w-25" data-bs-dismiss="modal">Acid</button>
+                    <button id="baseChoiceButton" type="button" class="btn btn-primary w-25" data-bs-dismiss="modal">Base</button>
+                    <button id="neutralChoiceButton" type="button" class="btn btn-primary w-25" data-bs-dismiss="modal">Neutral</button>
+                    <button id="retestButton" type="button" class="btn btn-secondary w-25" data-bs-dismiss="modal">Test Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="exitModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="text-center fw-normal">
+                        <img src="assets/images/rory/rory_wave.gif" class="rory"/>
+                        <p>Goodbye <i>learnerNameHere</i>, sorry to see go !</p>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button type="button" class="btn btn-secondary w-25" data-bs-dismiss="modal">I'm staying</button>
+                    <button type="button" class="btn btn-danger w-25" id="exitButton">Goodbye !</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="certificateModal" tabindex="-1" aria-labelledby="certificateModalTitle" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certificateModalTitle">Certificate of Completion</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center fw-normal">
+                        <img src="assets/images/certificate.png"/>
+                        <p>Well Done, <i>Acid-Base Warrior</i> !</p>
+                        <p>You have completed the practical experiments for the <b>Acids and Bases</b> module.</P>
+                        <p>Feel free to click <b>reset</b> to retry your experiments.</p>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button type="button" class="btn btn-primary w-25" data-bs-dismiss="modal">Okay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="explainWaterNeutralModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="text-center fw-normal">
+                        <img src="assets/images/rory/rory_idea.gif" class="rory"/>
+                        <p>Water is <b>neutral</b> because it's not too sour (acidic) and not too soapy (basic) - it’s just right!</p>
+                        <p>It helps balance things, that’s why we drink water, mix it with juices, and use it to clean things!</p>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Okay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="explainLemonJuiceAcidModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="text-center fw-normal">
+                        <img src="assets/images/rory/rory_idea.gif" class="rory"/>
+                        <p>Lemon juice is an <b>acid</b> because it tastes sour and can react with other substances, just like vinegar!</p>
+                        <div class="fw-normal">
+                            <ul>
+                                <li>Acids are sour – That’s why lemons taste tangy!</li>
+                                <li>Acids can react – Lemon juice can bubble when mixed with baking soda (a base)</li>
+                                <li>Acids can clean – Lemon juice removes stains because it breaks down dirt.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Okay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="explainShampooBaseModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="text-center fw-normal">
+                        <img src="assets/images/rory/rory_idea.gif" class="rory"/>
+                        <p>Shampoo is a <b>base</b> because it is designed to remove dirt, oils, and buildup from hair, and bases are good at breaking down greasy substances.</p>
+                        <p>Bases <b>neutralise acids</b>, which is why some shampoos help balance the hair's pH!.</p>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Okay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="generalInfoAlertModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-success text-white">
+                <div class="modal-body text-center fw-bold">
+                    <p id="generalInfoAlertModalMessage"></p>
+                    <button type="button" class="btn btn-success btn-outline-light" data-bs-dismiss="modal">Okay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="generalWarningAlertModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-danger text-white">
+                <div class="modal-body text-center fw-bold">
+                    <p id="generalWarningAlertModalMessage"></p>
+                    <button type="button" class="btn btn-danger btn-outline-light" data-bs-dismiss="modal">Okay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/game.js"></script>
+    <script>
+        let welcomeMode = true;
+        let maxObjectives = 3;
+        let currentObjective = 1;
+        let beakerFillType = 'E';
+        let goalFillType = 'W';
+
+		let water = new Draggable('water', 165, 160);
+		let lemonJuice = new Draggable('lemonJuice', 167, 260);
+		let shampoo = new Draggable('shampoo', 165, 370);
+
+		const blueLitmusUnused = new Draggable('blueLitmusUnused', 285, 150);
+		const redLitmusUnused = new Draggable('redLitmusUnused', 285, 200);
+
+        document.addEventListener("DOMContentLoaded", function() {
+            preventDragging('lab');
+            preventDragging('beaker');
+
+            var getReadyModal = new bootstrap.Modal(document.getElementById('getReadyModal'));
+            getReadyModal.show();
+        });
+
+        document.getElementById('startGameButton').addEventListener('click', function () {
+            new bootstrap.Modal(document.getElementById('getReadyModal')).hide();
+            new bootstrap.Modal(document.getElementById('introModal')).show();
+        });
+
+        document.getElementById('back8').addEventListener('click', function () {
+            window.location.href = "module.html";
+        });
+
+        document.getElementById('labGuideButton').addEventListener('click', function () {
+            new bootstrap.Modal(document.getElementById('introModal')).hide();
+            new bootstrap.Modal(document.getElementById('helpModal')).show();
+        });
+
+        document.getElementById('beginButton').addEventListener('click', function () {
+            new bootstrap.Modal(document.getElementById('helpModal')).hide();
+            if (welcomeMode) {
+                showCurrentObjective();
+                welcomeMode = false;
+            }
+        });
+
+        document.getElementById('infoIcon').addEventListener('click', function () {
+            new bootstrap.Modal(document.getElementById('helpModal')).show();
+        });
+
+        document.getElementById('goalIcon').addEventListener('click', function () {
+            showCurrentObjective();
+        });
+
+        document.getElementById('exitIcon').addEventListener('click', function () {
+            new bootstrap.Modal(document.getElementById('exitModal')).show();
+        });
+
+        document.getElementById('resetIcon').addEventListener('click', function () {
+            reset();
+        });
+
+        document.getElementById('exitButton').addEventListener('click', function () {
+            window.location.href = "index.html";
+        });
+
+        document.getElementById('litmusAnimationModal_QuizButton').addEventListener("click", () => {
+            document.getElementById('quizNumber').innerHTML = `${currentObjective}`;
+            if (beakerFillType == 'W') {
+                document.getElementById('quizImage').innerHTML = "<img src='assets/images/ph-scale-neutral.webp' width='400px'/>";
+                document.getElementById('beakerFillType').innerHTML = 'Water';
+                document.getElementById('phLevel').innerHTML = '7';
+            }
+            if (beakerFillType == 'L') {
+                document.getElementById('quizImage').innerHTML = "<img src='assets/images/ph-scale-acid.png' width='400px'/>";
+                document.getElementById('beakerFillType').innerHTML = 'Lemon Juice';
+                document.getElementById('phLevel').innerHTML = '2';
+            }
+            if (beakerFillType == 'S') {
+                document.getElementById('quizImage').innerHTML = "<img src='assets/images/ph-scale-base.png' width='400px'/>";
+                document.getElementById('beakerFillType').innerHTML = 'Shampoo';
+                document.getElementById('phLevel').innerHTML = '10';
+            }
+            new bootstrap.Modal(document.getElementById('quizModal')).show();
+        });
+
+        document.getElementById('acidChoiceButton').addEventListener("click", () => {
+            if (beakerFillType == 'W') {
+                showGeneralWarningMessage('Oops, that is not quite correct!');
+            } else if (beakerFillType == 'L') {
+                showGeneralInfoMessage('Well done, that is correct!', function() { moveToNextObjective(); });
+            } else if (beakerFillType == 'S') {
+                showGeneralWarningMessage('Oops, that is not quite correct!');
+            }
+        });
+
+        document.getElementById('baseChoiceButton').addEventListener("click", () => {
+            if (beakerFillType == 'W') {
+                showGeneralWarningMessage('Oops, that is not quite correct!');
+            } else if (beakerFillType == 'L') {
+                showGeneralWarningMessage('Oops, that is not quite correct!');
+            } else if (beakerFillType == 'S') {
+                showGeneralInfoMessage('Well done, that is correct!', function() { moveToNextObjective(); });
+            }
+        });
+
+        document.getElementById('neutralChoiceButton').addEventListener("click", () => {
+            if (beakerFillType == 'W') {
+                showGeneralInfoMessage('Well done, that is correct!', function() { moveToNextObjective(); });
+            } else if (beakerFillType == 'L') {
+                showGeneralWarningMessage('Oops, that is not quite correct!');
+            } else if (beakerFillType == 'S') {
+                showGeneralWarningMessage('Oops, that is not quite correct!');
+            }
+        });
+
+        function moveToNextObjective() {
+            var explainModalElement;
+            if (beakerFillType == 'W') {
+                explainModalElement = document.getElementById('explainWaterNeutralModal');
+            } else if (beakerFillType == 'L') {
+                explainModalElement = document.getElementById('explainLemonJuiceAcidModal');
+            } else if (beakerFillType == 'S') {
+                explainModalElement = document.getElementById('explainShampooBaseModal');
+            }
+            explainModalElement.addEventListener("hidden.bs.modal", function () {
+                currentObjective++;
+                updateProgress();
+                emptyBeaker();
+                if (currentObjective > maxObjectives) {
+                    new bootstrap.Modal(document.getElementById('certificateModal')).show();
+                } else {
+                    if (goalFillType == 'W') {
+                        goalFillType = 'L';
+                    } else if (goalFillType == 'L') {
+                        goalFillType = 'S';
+                    }
+                    showCurrentObjective();
+                }
+
+            }, { once: true });
+            new bootstrap.Modal(explainModalElement).show();
+        }
+
+        function showCurrentObjective() {
+            document.getElementById('objectiveNumber').innerHTML = `${currentObjective}`;
+            if (goalFillType == 'W') {
+                document.getElementById('objectiveImage').innerHTML = "<img src='assets/images/game/water.png' width='100px'/>";
+                document.getElementById('objectiveItem').innerHTML = 'water in a jug';
+            }
+            if (goalFillType == 'L') {
+                document.getElementById('objectiveImage').innerHTML = "<img src='assets/images/game/lemon_juice.png' width='80px'/>";
+                document.getElementById('objectiveItem').innerHTML = 'lemon juice';
+            }
+            if (goalFillType == 'S') {
+                document.getElementById('objectiveImage').innerHTML = "<img src='assets/images/game/shampoo.png' width='60px'/>";
+                document.getElementById('objectiveItem').innerHTML = 'shampoo';
+            }
+            new bootstrap.Modal(document.getElementById('objectiveModal')).show();
+        }
+
+        function updateProgress() {
+            for (let i = 0; i < maxObjectives; i++) {
+                let obj = document.getElementById("progress-obj-" + (i + 1));
+                if (i >= (currentObjective - 1)) {
+                    obj.classList.add('transparent');
+                } else {
+                    obj.classList.remove('transparent');
+                }
+            }
+        }
+
+        function showLitmusTest(litmusType) {
+            let i = document.getElementById('image-container');
+            if (litmusType == 'blueLitmusUnused') {
+                if (beakerFillType == 'W') {
+                    i.style.backgroundImage = "url('assets/images/game/blue_litmus_in_water_neutral.png')";
+                } else if (beakerFillType == 'L') {
+                    i.style.backgroundImage = "url('assets/images/game/blue_litmus_in_lemon_red.png')";
+                } else if (beakerFillType == 'S') {
+                    i.style.backgroundImage = "url('assets/images/game/blue_litmus_in_shampoo_neutral.png')";
+                }
+            } else if (litmusType == 'redLitmusUnused') {
+                if (beakerFillType == 'W') {
+                    i.style.backgroundImage = "url('assets/images/game/red_litmus_in_water_neutral.png')";
+                } else if (beakerFillType == 'L') {
+                    i.style.backgroundImage = "url('assets/images/game/red_litmus_in_lemon_neutral.png')";
+                } else if (beakerFillType == 'S') {
+                    i.style.backgroundImage = "url('assets/images/game/red_litmus_in_shampoo_blue.png')";
+                }
+            }
+            document.getElementById('litmusAnimationModal_QuizButton').disabled = true;
+            new bootstrap.Modal(document.getElementById('litmusAnimationModal')).show();
+            animateLitmusSpriteFrames(i, litmusType, 0);
+        }
+
+        function animateLitmusSpriteFrames(i, litmusType, x) {
+            let f = (x == 0 ? 1000 : 150);
+            if (x >= -1300) {
+                i.style.backgroundPosition = `${x}px 0px`;
+                setTimeout(() => { animateLitmusSpriteFrames(i, litmusType, x - 230); }, f);
+            } else {
+                document.getElementById('litmusAnimationModal_QuizButton').disabled = false;
+            }
+        }
+
+        function reset() {
+            if (currentObjective > maxObjectives) {
+                water.returnToShelf();
+                lemonJuice.returnToShelf();
+                shampoo.returnToShelf();
+                currentObjective = 1;
+                goalFillType = 'W';
+                updateProgress();
+                emptyBeaker();
+                showGeneralInfoMessage('All items returned to the shelf to retry the experiments');
+            } else {
+                if (beakerFillType == 'W') {
+                    water.returnToShelf();
+                    showGeneralInfoMessage('Water jug returned to the shelf');
+                } else if (beakerFillType == 'L') {
+                    lemonJuice.returnToShelf();
+                    showGeneralInfoMessage('Lemon juice returned to the shelf');
+                } else if (beakerFillType == 'S') {
+                    shampoo.returnToShelf();
+                    showGeneralInfoMessage('Shampoo returned to the shelf');
+                }
+                emptyBeaker();
+            }
+        }
+
+        function emptyBeaker() {
+            beaker.src = 'assets/images/game/beaker_empty.png';
+            beakerFillType = 'E';
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Learning Lab</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+	<link id="theme-style" rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        body {
+            background-image: url('assets/images/background.webp'); /* Change this to your image URL */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <section id="start-page" class="start-page section">
+        <div class="position-relative">
+            <img id="logo" src="assets/images/logos/the_learning_lab_logo.jpg" class="fade img-fluid" style="transition: opacity 2s ease-in-out" width="450"/>
+            <button id="welcomeButton" class="btn btn-success position-absolute top-100 start-50 translate-middle mb-4">Let's Play !</button>
+        </div>
+        <div class="text-center">
+            <h5 class="text-muted mt-5">Designed and Imagined by <b>Qaylah Omar</b></h5>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let logo = document.getElementById("logo");
+        document.addEventListener("DOMContentLoaded", function() {
+            logo.classList.add("show");
+        });
+        document.getElementById('welcomeButton').addEventListener('click', function () {
+            event.preventDefault();
+            logo.classList.remove("show");
+            logo.classList.add("fade-out");
+            setTimeout(() => {
+                logo.classList.remove("fade-out");
+                window.location.href = 'profile.html';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
